@@ -4,22 +4,44 @@
     // je vérifie que j'ai un truc dans le get
     //var_dump($_GET);
 
+    function getHeros($id, $tab){
+
+        foreach($tab as $value){
+
+            if($id == $value['id']){
+                return $value;
+            }
+
+        }
+        return null;
+    };
+
     //Si dans le get j'ai un id alors
     if(isset($_GET['id'])){
         $id = htmlspecialchars($_GET['id']);
 
-        foreach($heros as $hero){
-
-            if($id == $hero['id']){
-                //var_dump($hero);
-                ?>
-                <h1><?= $hero['name']?></h1>
-                <?php
-            }
+        $result = getHeros($id, $heros);
+        //var_dump($result);
+        if($result !== NULL){
+            ?>
+                <div class="container">
+                    <h1><?= $result['name'] ?></h1>
+                    <div class="row">
+                        <div class="col">
+                            <img class="rounded mx-auto d-block border border-info border border-4 rounded-5" src="public/img/<?= $result['picture']?>" alt="Image de <?= $result['name']?>">
+                        </div>
+                        <div class="col">
+                            <h2 class="text-center mt-5"><?= $result['magic_power']?><h2>
+                        </div>
+                    </div>
+                </div>
+            <?php
+        } else{
+            echo "<h1>Aucun hero trouvé !</h1>";
         }
 
     }else{
         echo "<p>Erreur</p>";
     };
-    
-    require_once 'partials/footer.php';
+
+    require_once 'partials/head.php';

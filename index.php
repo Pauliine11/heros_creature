@@ -4,7 +4,7 @@
     //   var_dump($heros);
 ?>
 
-<h1>Les heros le plus fun et mignon !</h1>
+<h1 class="firstTitle">Les héroïnes façonnées par le chaos, guidées par l’espoir !</h1>
     <div class="container-fluid my-5">
         <div class="row justify-content-between">
             <?php
@@ -14,8 +14,9 @@
                         //var_dump($value['picture']);
                         ?>
                             <div style="width: 18rem;">
-                                <img class="card-img-top rounded-circle" src="public/img/<?= $value['picture'] ?>" alt="Image de <?php echo $value['name'] ?>">
+                                <img class="card-img-top rounded-circle border-4 border border-dark" src="public/img/<?= $value['picture'] ?>" alt="Image de <?php echo $value['name'] ?>">
                                 <h2><?= $value['name']?></h2>
+                                <a href="hero.php?id=<?= $value['id']?>" class="btn btn-outline-info d-flex justify-content-center">Voir +</a>
                             </div>
                         <?php
                     }
@@ -25,19 +26,11 @@
             ?>
         </div>
     </div> 
-
-    <h1>Nos Héros</h1>
-
-    <button>
-        <a href="hero.php?id=1">Héro 1</a>
-    </button>
-    <button>
-        <a href="hero.php?id=1">Héro 2</a>
-    </button>
-    <button>
-        <a href="hero.php?id=1">Héro 3</a>
-    </button>
-
+    <div class="container-fluid">
+        <div class="d-grid gap-2 col-3 mx-auto">
+            <a href="form.php" class= "btn btn-info d-flex justify-content-center">Contactez-les !</a>
+        </div>
+    </div>
 <?php
     require_once 'partials/footer.php';
 ?>
